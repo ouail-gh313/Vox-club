@@ -1016,6 +1016,17 @@
         });
         const data = await res.json();
         if (res.ok && data.success) {
+          if (contact.includes("@")) {
+            try {
+              fetch("https://unipro-club.app.n8n.cloud/webhook/5eb53e3c-923d-49de-af57-26a10f1fca3e", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email: contact, club: "VOX CLUB" })
+              }).catch((error) => console.error("Webhook request failed:", error));
+            } catch (error) {
+              console.error("Webhook request failed:", error);
+            }
+          }
           status.className = "status-msg ok";
           status.textContent = d.okMsg;
           e.target.reset();
